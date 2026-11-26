@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuk, Belajar Mengelola Emosi! — E-Book Interaktif SMP Kelas VIII</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (judul ceria) & Nunito (teks ramah baca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --wood-light: #e7a963;
+      --wood-mid: #c9823c;
+      --wood-dark: #8c4d19;
+      --wood-border: #63320b;
+      --cream-bg: #fffdf7;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #dff2ff 0%, #fef6e4 50%, #fce8f3 100%);
+      min-height: 100vh;
+      color: #2d3748;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Tekstur Papan Kayu Hangat seperti pada gambar referensi */
+    .wood-board {
+      background: linear-gradient(180deg, #efb772 0%, #d99148 52%, #c77c35 100%);
+      border: 4px solid #783f12;
+      box-shadow:
+        inset 0 3px 0 rgba(255, 244, 214, 0.65),
+        inset 0 -4px 0 rgba(110, 54, 12, 0.45),
+        0 6px 0 #783f12,
+        0 10px 18px rgba(120, 63, 18, 0.22);
+      position: relative;
+    }
+
+    .wood-board::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 2px dashed rgba(255, 243, 212, 0.45);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .wood-text-shadow {
+      text-shadow:
+        0 2px 0 #ffffff,
+        0 -2px 0 #ffffff,
+        2px 0 0 #ffffff,
+        -2px 0 0 #ffffff,
+        2px 2px 0 #ffffff,
+        -2px -2px 0 #ffffff,
+        2px -2px 0 #ffffff,
+        -2px 2px 0 #ffffff,
+        0 4px 6px rgba(99, 50, 11, 0.35);
+    }
+
+    /* Bingkai Buku Utama */
+    .ebook-shell {
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border: 4px solid #e2c8a7;
+      box-shadow:
+        0 18px 40px rgba(74, 53, 32, 0.14),
+        inset 0 0 0 4px #fff7eb;
+    }
+
+    /* Latar Belakang Ruang Kelas Lembut */
+    .classroom-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 236, 179, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(186, 230, 253, 0.55) 0%, transparent 35%),
+        radial-gradient(circle at 82% 85%, rgba(251, 207, 232, 0.45) 0%, transparent 35%),
+        linear-gradient(180deg, #f3f9ff 0%, #fffaf0 70%, #f5e6d3 100%);
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @keyframes pageFlipIn {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-8deg) translateY(10px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0deg) translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.82); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .animate-pulse-soft {
+      animation: pulseSoft 2.5s ease-in-out infinite;
+    }
+
+    .page-enter {
+      animation: pageFlipIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .modal-enter {
+      animation: popBounce 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Kartu Interaktif */
+    .interactive-card {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    .interactive-card:active {
+      transform: translateY(0px) scale(0.97);
+    }
+
+    /* Tombol 3D Tactile */
+    .btn-3d {
+      transition: all 0.16s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-3d:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    /* Animasi Simulasi Napas 4 Detik */
+    @keyframes breatheCircle {
+      0%, 100% { transform: scale(0.75); background-color: #86efac; }
+      50% { transform: scale(1.22); background-color: #34d399; }
+    }
+
+    .breathing-orb {
+      animation: breatheCircle 8s ease-in-out infinite;
+    }
+
+    /* Animasi Konfeti Perayaan */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110px) rotate(360deg); opacity: 0; }
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: confettiFall 1.4s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fef3c7;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d99148;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="py-3 px-2 sm:px-5 md:py-6 flex flex-col items-center justify-center">
+
+  <!-- CONTAINER UTAMA E-BOOK -->
+  <div class="w-full max-w-6xl ebook-shell rounded-3xl overflow-hidden flex flex-col">
+
+    <!-- TOP BAR: Judul Mini, Progress Halaman & Kontrol Audio/Daftar Isi -->
+    <header class="bg-amber-50/90 border-b-2 border-amber-200 px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button onclick="goToPage(0)" title="Kembali ke Sampul" class="w-10 h-10 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 flex items-center justify-center shadow-sm transition transform hover:scale-105">
+          <!-- Ikon Buku -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </button>
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 block leading-none">E-Book Interaktif SMP Kelas VIII</span>
+          <h1 class="text-sm sm:text-base font-bold text-slate-800 leading-tight">Yuk, Belajar Mengelola Emosi!</h1>
+        </div>
+      </div>
+
+      <!-- Indikator Progress Halaman -->
+      <div class="flex items-center gap-2 order-3 sm:order-2 w-full sm:w-auto justify-center mt-1 sm:mt-0">
+        <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-amber-200 shadow-inner" id="pageDotsContainer">
+          <!-- Dots diisi oleh JS -->
+        </div>
+        <span id="pageIndicatorText" class="text-xs font-extrabold text-amber-900 bg-amber-200/80 px-2.5 py-1 rounded-full">
+          Sampul
+        </span>
+      </div>
+
+      <!-- Tombol Daftar Isi & Suara -->
+      <div class="flex items-center gap-2 order-2 sm:order-3">
+        <button onclick="toggleTocModal()" class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm flex items-center gap-1.5 border border-sky-300 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <circle cx="3.5" cy="6" r="1"></circle>
+            <circle cx="3.5" cy="12" r="1"></circle>
+            <circle cx="3.5" cy="18" r="1"></circle>
+          </svg>
+          <span>Daftar Isi</span>
+        </button>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Suara Efek Interaksi" class="p-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 transition flex items-center gap-1 text-xs font-bold">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden md:inline" id="soundLabel">Suara Aktif</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- AREA KONTEN HALAMAN E-BOOK -->
+    <main id="pageViewport" class="classroom-bg flex-1 p-4 sm:p-6 md:p-8 min-h-[540px] flex flex-col justify-between relative overflow-hidden">
+      <!-- Konten halaman dirender dinamis di sini -->
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <footer class="bg-amber-50/95 border-t-2 border-amber-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="prevPage()" class="btn-3d px-4 py-2.5 rounded-2xl bg-white hover:bg-amber-100 text-amber-950 font-extrabold text-sm border-2 border-amber-300 flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+        <span>⬅️</span>
+        <span>Sebelumnya</span>
+      </button>
+
+      <div class="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500">
+        <span>💡 Klik gambar atau kartu berwarna di setiap halaman untuk membuka penjelasan!</span>
+      </div>
+
+      <button id="nextBtn" onclick="nextPage()" class="btn-3d px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-amber-950 font-extrabold text-sm border-2 border-amber-600 flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+        <span id="nextBtnText">Selanjutnya</span>
+        <span>➡️</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- MODAL POP-UP PENJELASAN INTERAKTIF -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm" onclick="closeInfoModal(event)">
+    <div id="infoModalCard" class="modal-enter w-full max-w-lg rounded-3xl bg-white border-4 border-amber-400 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Header Modal -->
+      <div id="modalHeaderBg" class="px-6 py-4 bg-gradient-to-r from-amber-200 to-orange-200 border-b-2 border-amber-300 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="modalBadge" class="px-3 py-1 rounded-full bg-white/90 text-xs font-extrabold text-amber-900 shadow-sm">Info Emosi</span>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-slate-900">Judul</h3>
+        </div>
+        <button onclick="forceCloseInfoModal()" class="w-9 h-9 rounded-full bg-white/90 hover:bg-rose-100 text-slate-700 hover:text-rose-600 font-extrabold flex items-center justify-center shadow transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Isi Modal -->
+      <div class="p-6 flex flex-col items-center text-center">
+        <div id="modalIllustration" class="mb-4 flex items-center justify-center">
+          <!-- Ilustrasi SVG besar muncul di sini -->
+        </div>
+        <p id="modalBody" class="text-base sm:text-lg font-semibold text-slate-700 leading-relaxed">
+          Penjelasan materi...
+        </p>
+        <!-- Konten Tambahan (misal: simulasi napas atau contoh kalimat) -->
+        <div id="modalExtra" class="w-full mt-4"></div>
+
+        <button onclick="forceCloseInfoModal()" class="btn-3d mt-6 px-7 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-sm border-2 border-amber-600">
+          Oke, Aku Paham! 👍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DAFTAR ISI -->
+  <div id="tocModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm" onclick="toggleTocModal()">
+    <div class="modal-enter w-full max-w-md rounded-3xl bg-white border-4 border-sky-400 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 bg-sky-100 border-b-2 border-sky-300 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-sky-950 flex items-center gap-2">
+          <span>📚</span> Daftar Isi E-Book
+        </h3>
+        <button onclick="toggleTocModal()" class="w-8 h-8 rounded-full bg-white text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-4 space-y-2 max-h-[70vh] overflow-y-auto" id="tocList">
+        <!-- Daftar halaman dirender via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO API (EFEK SUARA LEMBUT TANPA FILE EKSTERNAL)
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(type = 'pop') {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        } else if (type === 'page') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(540, now + 0.14);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        } else if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(190, now + 0.2);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        }
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } catch (e) {
+        // Abaikan jika browser memblokir audio otomatis
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+      if (soundEnabled) playTone('pop');
+    }
+
+    /* =========================================================================
+       2. GENERATOR ILUSTRASI ANIME 2D SISWA SMP INDONESIA (SVG KUSTOM)
+       ========================================================================= */
+    function getAnimeStudentSVG(mood = 'happy', size = 130, extra = '') {
+      // Warna kulit hangat, rambut hitam kecokelatan anime, seragam putih-biru SMP Indonesia
+      const skin = '#ffe0c8';
+      const skinShadow = '#f3bfa0';
+      const hair = '#261e1b';
+      const hairHighlight = '#4a3b35';
+      const uniformWhite = '#ffffff';
+      const tieBlue = '#1d4ed8';
+      const tieDark = '#1e3a8a';
+
+      // Ekspresi mata & mulut berdasarkan mood
+      let eyesSVG = '';
+      let mouthSVG = '';
+      let browsSVG = '';
+      let effectSVG = '';
+
+      switch (mood) {
+        case 'thumbsup':
+        case 'happy':
+          browsSVG = `<path d="M44 43 Q50 40 55 43" stroke="${hair}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                      <path d="M65 43 Q70 40 76 43" stroke="${hair}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+          eyesSVG = `<ellipse cx="50" cy="51" rx="4.2" ry="5" fill="#1e1b18"/>
+                     <circle cx="48.5" cy="49" r="1.6" fill="#ffffff"/>
+                     <ellipse cx="70" cy="51" rx="4.2" ry="5" fill="#1e1b18"/>
+                     <circle cx="68.5" cy="49" r="1.6" fill="#ffffff"/>
+                     <ellipse cx="43" cy="57" rx="4" ry="2.2" fill="#fda4af" opacity="0.65"/>
+                     <ellipse cx="77" cy="57" rx="4" ry="2.2" fill="#fda4af" opacity="0.65"/>`;
+          mouthSVG = `<path d="M54 61 Q60 68 66 61 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="1.5"/>`;
+          if (mood === 'thumbsup') {
+            effectSVG = `
+              <!-- Tangan Mengacungkan Jempol -->
+              <g transform="translate(86, 66)">
+                <rect x="4" y="10" width="14" height="14" rx="5" fill="${skin}" stroke="#c28b6b" stroke-width="1.5"/>
+                <path d="M8 10 L8 2 Q8 -2 12 -2 Q15 -2 15 3 L15 10" fill="${skin}" stroke="#c28b6b" stroke-width="1.5"/>
+                <path d="M22 2 L28 -2 M24 8 L31 7 M22 14 L28 17" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+              </g>`;
+          }
+          break;
+
+        case 'sad':
+          browsSVG = `<path d="M44 46 Q49 43 55 41" stroke="${hair}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                      <path d="M65 41 Q71 43 76 46" stroke="${hair}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+          eyesSVG = `<ellipse cx="50" cy="52" rx="4" ry="4.5" fill="#1e1b18"/>
+                     <circle cx="49" cy="50.5" r="1.5" fill="#ffffff"/>
+                     <ellipse cx="70" cy="52" rx="4" ry="4.5" fill="#1e1b18"/>
+                     <circle cx="69" cy="50.5" r="1.5" fill="#ffffff"/>
+                     <!-- Air mata -->
+                     <path d="M45 56 Q43 62 45 65 Q47 62 45 56 Z" fill="#38bdf8"/>
+                     <path d="M75 56 Q73 62 75 65 Q77 62 75 56 Z" fill="#38bdf8"/>`;
+          mouthSVG = `<path d="M55 65 Q60 60 65 65" stroke="#9f1239" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        case 'angry':
+          browsSVG = `<path d="M43 42 L55 47" stroke="${hair}" stroke-width="2.8" stroke-linecap="round"/>
+                      <path d="M77 42 L65 47" stroke="${hair}" stroke-width="2.8" stroke-linecap="round"/>`;
+          eyesSVG = `<ellipse cx="50" cy="52" rx="4" ry="4.2" fill="#1e1b18"/>
+                     <circle cx="49" cy="50.5" r="1.3" fill="#ffffff"/>
+                     <ellipse cx="70" cy="52" rx="4" ry="4.2" fill="#1e1b18"/>
+                     <circle cx="69" cy="50.5" r="1.3" fill="#ffffff"/>
+                     <ellipse cx="43" cy="56" rx="4.5" ry="2.2" fill="#fb7185" opacity="0.7"/>
+                     <ellipse cx="77" cy="56" rx="4.5" ry="2.2" fill="#fb7185" opacity="0.7"/>`;
+          mouthSVG = `<path d="M54 65 Q60 60 66 65" stroke="#881337" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+          effectSVG = `<path d="M84 26 L88 30 L92 26 M84 34 L88 30 L92 34" stroke="#ef4444" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        case 'scared':
+          browsSVG = `<path d="M44 45 Q50 42 55 40" stroke="${hair}" stroke-width="2.2" fill="none"/>
+                      <path d="M65 40 Q70 42 76 45" stroke="${hair}" stroke-width="2.2" fill="none"/>`;
+          eyesSVG = `<circle cx="50" cy="51" r="5" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                     <circle cx="50" cy="51" r="2.2" fill="#1e1b18"/>
+                     <circle cx="70" cy="51" r="5" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                     <circle cx="70" cy="51" r="2.2" fill="#1e1b18"/>`;
+          mouthSVG = `<ellipse cx="60" cy="64" rx="4" ry="4.5" fill="#9f1239"/>`;
+          effectSVG = `<path d="M84 34 Q88 41 84 44 Q80 41 84 34 Z" fill="#38bdf8"/>`;
+          break;
+
+        case 'surprised':
+          browsSVG = `<path d="M44 39 Q50 35 55 39" stroke="${hair}" stroke-width="2.2" fill="none"/>
+                      <path d="M65 39 Q70 35 76 39" stroke="${hair}" stroke-width="2.2" fill="none"/>`;
+          eyesSVG = `<circle cx="50" cy="50" r="5.2" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                     <circle cx="50" cy="50" r="2.5" fill="#1e1b18"/>
+                     <circle cx="70" cy="50" r="5.2" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                     <circle cx="70" cy="50" r="2.5" fill="#1e1b18"/>`;
+          mouthSVG = `<circle cx="60" cy="64" r="4.5" fill="#f43f5e" stroke="#881337" stroke-width="1.5"/>`;
+          effectSVG = `<path d="M85 24 L89 17 M91 29 L98 25" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'disgusted':
+          browsSVG = `<path d="M43 44 L55 46" stroke="${hair}" stroke-width="2.4" stroke-linecap="round"/>
+                      <path d="M77 44 L65 46" stroke="${hair}" stroke-width="2.4" stroke-linecap="round"/>`;
+          eyesSVG = `<path d="M45 51 L54 49 M45 51 L54 53" stroke="#1e1b18" stroke-width="2.2" stroke-linecap="round"/>
+                     <path d="M75 51 L66 49 M75 51 L66 53" stroke="#1e1b18" stroke-width="2.2" stroke-linecap="round"/>`;
+          mouthSVG = `<path d="M53 64 Q57 60 60 64 Q63 67 67 63" stroke="#15803d" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        case 'thinking':
+          browsSVG = `<path d="M44 43 Q50 40 55 43" stroke="${hair}" stroke-width="2.2" fill="none"/>
+                      <path d="M65 41 Q70 38 76 41" stroke="${hair}" stroke-width="2.2" fill="none"/>`;
+          eyesSVG = `<ellipse cx="50" cy="50" rx="4" ry="4.5" fill="#1e1b18"/>
+                     <circle cx="51" cy="48.5" r="1.5" fill="#ffffff"/>
+                     <ellipse cx="70" cy="50" rx="4" ry="4.5" fill="#1e1b18"/>
+                     <circle cx="71" cy="48.5" r="1.5" fill="#ffffff"/>`;
+          mouthSVG = `<circle cx="62" cy="63" r="2.6" fill="#be123c"/>`;
+          effectSVG = `
+            <!-- Tangan di dagu -->
+            <ellipse cx="58" cy="74" rx="7" ry="5" fill="${skin}" stroke="#c28b6b" stroke-width="1.4"/>
+            <text x="84" y="38" font-family="Fredoka" font-size="22" font-weight="bold" fill="#9333ea">?</text>`;
+          break;
+
+        case 'calm':
+          browsSVG = `<path d="M44 44 Q50 42 55 44" stroke="${hair}" stroke-width="2" fill="none"/>
+                      <path d="M65 44 Q70 42 76 44" stroke="${hair}" stroke-width="2" fill="none"/>`;
+          eyesSVG = `<path d="M45 52 Q50 56 55 52" stroke="#1e1b18" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+                     <path d="M65 52 Q70 56 75 52" stroke="#1e1b18" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+                     <ellipse cx="43" cy="57" rx="4" ry="2" fill="#fda4af" opacity="0.6"/>
+                     <ellipse cx="77" cy="57" rx="4" ry="2" fill="#fda4af" opacity="0.6"/>`;
+          mouthSVG = `<path d="M55 62 Q60 66 65 62" stroke="#be123c" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+          effectSVG = `
+            <!-- Hembusan napas & daun hijau -->
+            <path d="M74 63 Q86 60 95 64 M76 67 Q85 68 92 71" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M22 44 Q28 38 33 44 Q28 49 22 44 Z" fill="#22c55e"/>
+            <path d="M90 36 Q96 30 101 36 Q96 41 90 36 Z" fill="#4ade80"/>`;
+          break;
+
+        case 'idea':
+          browsSVG = `<path d="M44 41 Q50 38 55 41" stroke="${hair}" stroke-width="2.2" fill="none"/>
+                      <path d="M65 41 Q70 38 76 41" stroke="${hair}" stroke-width="2.2" fill="none"/>`;
+          eyesSVG = `<ellipse cx="50" cy="51" rx="4.2" ry="5" fill="#1e1b18"/>
+                     <circle cx="48.5" cy="49" r="1.6" fill="#ffffff"/>
+                     <ellipse cx="70" cy="51" rx="4.2" ry="5" fill="#1e1b18"/>
+                     <circle cx="68.5" cy="49" r="1.6" fill="#ffffff"/>`;
+          mouthSVG = `<path d="M54 61 Q60 67 66 61 Z" fill="#f43f5e"/>`;
+          effectSVG = `
+            <!-- Lampu Ide -->
+            <g transform="translate(83, 14)">
+              <circle cx="11" cy="11" r="9" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+              <rect x="8" y="19" width="6" height="4" rx="1" fill="#94a3b8"/>
+              <path d="M11 -2 L11 1 M22 11 L25 11 M19 3 L21 1 M3 3 L1 1" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+            </g>`;
+          break;
+
+        case 'speaking':
+          browsSVG = `<path d="M44 42 Q50 39 55 42" stroke="${hair}" stroke-width="2.2" fill="none"/>
+                      <path d="M65 42 Q70 39 76 42" stroke="${hair}" stroke-width="2.2" fill="none"/>`;
+          eyesSVG = `<ellipse cx="50" cy="51" rx="4.2" ry="4.8" fill="#1e1b18"/>
+                     <circle cx="48.5" cy="49" r="1.5" fill="#ffffff"/>
+                     <ellipse cx="70" cy="51" rx="4.2" ry="4.8" fill="#1e1b18"/>
+                     <circle cx="68.5" cy="49" r="1.5" fill="#ffffff"/>`;
+          mouthSVG = `<ellipse cx="60" cy="63" rx="5" ry="4" fill="#f43f5e" stroke="#9f1239" stroke-width="1.4"/>`;
+          effectSVG = `
+            <!-- Gelembung percakapan -->
+            <g transform="translate(80, 16)">
+              <ellipse cx="15" cy="12" rx="14" ry="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+              <circle cx="10" cy="12" r="1.7" fill="#475569"/>
+              <circle cx="15" cy="12" r="1.7" fill="#475569"/>
+              <circle cx="20" cy="12" r="1.7" fill="#475569"/>
+            </g>`;
+          break;
+      }
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" class="overflow-visible select-none drop-shadow-sm">
+          <!-- Rambut Belakang -->
+          <path d="M32 52 C28 24, 92 24, 88 52 C90 66, 84 74, 78 72 L42 72 C36 74, 30 66, 32 52 Z" fill="${hair}"/>
+          <!-- Leher -->
+          <rect x="53" y="68" width="14" height="14" rx="4" fill="${skinShadow}"/>
+          <!-- Seragam Putih SMP -->
+          <path d="M26 112 C28 86, 42 80, 60 80 C78 80, 92 86, 94 112 Z" fill="${uniformWhite}" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- Kerah Seragam -->
+          <path d="M47 80 L60 94 L53 98 L43 84 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+          <path d="M73 80 L60 94 L67 98 L77 84 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+          <!-- Dasi Biru SMP -->
+          <polygon points="57,91 63,91 65,112 60,115 55,112" fill="${tieBlue}" stroke="${tieDark}" stroke-width="1.2"/>
+          <!-- Badge OSIS SMP di Saku Kiri -->
+          <rect x="70" y="96" width="11" height="13" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+          <circle cx="75.5" cy="102.5" r="3" fill="#2563eb"/>
+          <!-- Wajah Anime -->
+          <path d="M37 46 C37 28, 83 28, 83 46 C83 64, 72 74, 60 74 C48 74, 37 64, 37 46 Z" fill="${skin}" stroke="#d49b79" stroke-width="1.5"/>
+          <!-- Telinga -->
+          <circle cx="36" cy="53" r="4.5" fill="${skin}" stroke="#d49b79" stroke-width="1.3"/>
+          <circle cx="84" cy="53" r="4.5" fill="${skin}" stroke="#d49b79" stroke-width="1.3"/>
+          <!-- Poni Rambut Anime -->
+          <path d="M34 46 C34 22, 86 22, 86 46 C82 36, 76 34, 72 42 C68 33, 62 33, 59 43 C55 33, 47 34, 44 43 C40 36, 36 39, 34 46 Z" fill="${hair}"/>
+          <path d="M44 29 Q60 24 76 29" stroke="${hairHighlight}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Alis, Mata, Mulut & Efek -->
+          ${browsSVG}
+          ${eyesSVG}
+          ${mouthSVG}
+          ${effectSVG}
+          ${extra}
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       3. DATA KONTEN LENGKAP E-BOOK (SAMPUL & KATA PENGANTAR + BAB 1 - BAB 7)
+       ========================================================================= */
+    const PAGES = [
+      { id: 0, shortTitle: 'Sampul', title: 'Sampul & Kata Pengantar' },
+      { id: 1, shortTitle: 'Bab 1', title: 'Bab 1: Mengenal Dunia Emosi' },
+      { id: 2, shortTitle: 'Bab 2', title: 'Bab 2: Penyebab Munculnya Emosi' },
+      { id: 3, shortTitle: 'Bab 3', title: 'Bab 3: Cermin Diri — Kenali Emosimu!' },
+      { id: 4, shortTitle: 'Bab 4', title: 'Bab 4: 5 Cara Mengelola Emosi' },
+      { id: 5, shortTitle: 'Bab 5', title: 'Bab 5: Cerita Andi & Budi' },
+      { id: 6, shortTitle: 'Bab 6', title: 'Bab 6: Tantangan & Kuis Refleksi' },
+      { id: 7, shortTitle: 'Bab 7', title: 'Bab 7: Penutup & Komitmen Pribadi' }
+    ];
+
+    const EMOTIONS_PAGE1 = [
+      {
+        id: 'bahagia',
+        emoji: '😊',
+        label: 'Bahagia',
+        mood: 'happy',
+        bg: 'bg-amber-100 border-amber-400 hover:bg-amber-200',
+        badgeColor: 'bg-amber-200 text-amber-900',
+        desc: 'Bahagia adalah perasaan senang ketika mengalami sesuatu yang menyenangkan. Contoh: mendapat nilai bagus, dipuji guru, atau berkumpul bersama sahabat.'
+      },
+      {
+        id: 'sedih',
+        emoji: '😢',
+        label: 'Sedih',
+        mood: 'sad',
+        bg: 'bg-sky-100 border-sky-400 hover:bg-sky-200',
+        badgeColor: 'bg-sky-200 text-sky-900',
+        desc: 'Sedih adalah perasaan tidak menyenangkan ketika mengalami kehilangan atau kekecewaan. Contoh: kehilangan barang kesayangan atau gagal lomba.'
+      },
+      {
+        id: 'marah',
+        emoji: '😠',
+        label: 'Marah',
+        mood: 'angry',
+        bg: 'bg-rose-100 border-rose-400 hover:bg-rose-200',
+        badgeColor: 'bg-rose-200 text-rose-900',
+        desc: 'Marah adalah perasaan tidak senang ketika menghadapi sesuatu yang dianggap mengganggu atau tidak adil. Contoh: barang dirusak atau diejek.'
+      },
+      {
+        id: 'takut',
+        emoji: '😨',
+        label: 'Takut',
+        mood: 'scared',
+        bg: 'bg-purple-100 border-purple-400 hover:bg-purple-200',
+        badgeColor: 'bg-purple-200 text-purple-900',
+        desc: 'Takut adalah perasaan ketika menghadapi sesuatu yang dianggap mengancam atau membahayakan. Contoh: akan maju presentasi atau ujian sulit.'
+      },
+      {
+        id: 'terkejut',
+        emoji: '😲',
+        label: 'Terkejut',
+        mood: 'surprised',
+        bg: 'bg-orange-100 border-orange-400 hover:bg-orange-200',
+        badgeColor: 'bg-orange-200 text-orange-900',
+        desc: 'Terkejut adalah reaksi terhadap sesuatu yang datang secara tiba-tiba atau tidak terduga. Contoh: kejutan ulang tahun atau suara petir keras.'
+      },
+      {
+        id: 'jijik',
+        emoji: '🤢',
+        label: 'Jijik',
+        mood: 'disgusted',
+        bg: 'bg-emerald-100 border-emerald-400 hover:bg-emerald-200',
+        badgeColor: 'bg-emerald-200 text-emerald-900',
+        desc: 'Jijik adalah perasaan tidak suka atau penolakan terhadap sesuatu yang dianggap menjijikkan. Contoh: melihat sampah menumpuk atau perilaku tidak sopan.'
+      }
+    ];
+
+    const EMOTION_INFLUENCES_PAGE2 = [
+      {
+        icon: '🎯',
+        title: 'Kejadian yang Dialami',
+        detail: 'Peristiwa langsung yang menimpa kita, seperti mendapat hadiah dari orang tua atau memenangkan pertandingan kelas yang memicu rasa bahagia.'
+      },
+      {
+        icon: '🗣️',
+        title: 'Perkataan & Sikap Orang Lain',
+        detail: 'Ucapan pujian dari guru membuat kita bangga, sedangkan ejekan atau komentar kasar dari teman dapat memicu rasa sedih, kecewa, atau marah.'
+      },
+      {
+        icon: '💭',
+        title: 'Pikiran & Cara Pandang',
+        detail: 'Apa yang kita pikirkan menentukan emosi kita. Saat akan ujian, pikiran "Bagaimana kalau aku tidak bisa menjawab?" akan memunculkan rasa cemas.'
+      },
+      {
+        icon: '🕰️',
+        title: 'Pengalaman Masa Lalu',
+        detail: 'Jika pernah mengalami hal kurang menyenangkan sebelumnya, kita cenderung lebih mudah merasa waspada atau takut saat menghadapi situasi serupa.'
+      },
+      {
+        icon: '🔋',
+        title: 'Kondisi Fisik & Lingkungan',
+        detail: 'Tubuh yang kurang tidur, lapar, kelelahan, atau suasana kelas yang terlalu bising membuat kita lebih sensitif dan mudah terpancing emosi.'
+      }
+    ];
+
+    const SITUATIONS_PAGE2 = [
+      {
+        title: 'Mendapat Hadiah',
+        tag: 'Situasi Menyenangkan',
+        mood: 'happy',
+        cardBg: 'bg-gradient-to-b from-amber-50 to-yellow-100 border-amber-400',
+        desc: 'Kita bisa merasa bahagia karena mendapatkan sesuatu yang menyenangkan.',
+        iconSVG: `
+          <svg viewBox="0 0 140 100" class="w-36 h-24">
+            <rect x="35" y="45" width="70" height="45" rx="8" fill="#f43f5e" stroke="#be123c" stroke-width="2.5"/>
+            <rect x="30" y="34" width="80" height="14" rx="5" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>
+            <rect x="64" y="34" width="12" height="56" fill="#fde047"/>
+            <path d="M70 34 C54 16, 44 26, 62 34 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+            <path d="M70 34 C86 16, 96 26, 78 34 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+            <circle cx="24" cy="24" r="3" fill="#f59e0b"/>
+            <circle cx="116" cy="22" r="4" fill="#38bdf8"/>
+            <path d="M112 42 L118 38 M22 44 L16 40" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        title: 'Diejek Teman',
+        tag: 'Situasi Tidak Nyaman',
+        mood: 'sad',
+        cardBg: 'bg-gradient-to-b from-sky-50 to-indigo-100 border-sky-400',
+        desc: 'Kita bisa merasa sedih, kecewa, atau marah karena perkataan orang lain.',
+        iconSVG: `
+          <svg viewBox="0 0 140 100" class="w-36 h-24">
+            <rect x="14" y="14" width="54" height="32" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2.2"/>
+            <polygon points="34,46 42,46 30,56" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+            <text x="41" y="34" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="bold" fill="#dc2626">"Haha!"</text>
+            <path d="M92 32 Q105 22 118 32 Q125 46 112 56 L92 56 Q80 46 92 32 Z" fill="#cbd5e1"/>
+            <path d="M96 64 L92 74 M106 64 L102 74 M116 64 L112 74" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        title: 'Akan Ujian',
+        tag: 'Situasi Menegangkan',
+        mood: 'scared',
+        cardBg: 'bg-gradient-to-b from-purple-50 to-fuchsia-100 border-purple-400',
+        desc: 'Kita bisa merasa takut atau cemas karena khawatir tidak bisa mengerjakan soal.',
+        iconSVG: `
+          <svg viewBox="0 0 140 100" class="w-36 h-24">
+            <rect x="36" y="18" width="54" height="68" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="46" y1="34" x2="80" y2="34" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="46" y1="46" x2="76" y2="46" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="46" y1="58" x2="68" y2="58" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="63" y="77" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="bold" fill="#7c3aed">UJIAN</text>
+            <circle cx="105" cy="34" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+            <path d="M105 26 L105 34 L111 37" stroke="#b45309" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>`
+      }
+    ];
+
+    const FIVE_STEPS_PAGE4 = [
+      {
+        num: 1,
+        title: 'Kenali Emosi',
+        mood: 'thinking',
+        border: 'border-pink-400',
+        bg: 'from-pink-50 to-rose-100',
+        badgeBg: 'bg-rose-500',
+        pillBg: 'bg-rose-500 text-white',
+        desc: 'Sadari perasaan yang sedang kamu alami. Jangan mengabaikan atau menyangkal perasaanmu.',
+        extraHTML: ''
+      },
+      {
+        num: 2,
+        title: 'Tenangkan Diri',
+        mood: 'calm',
+        border: 'border-emerald-400',
+        bg: 'from-emerald-50 to-green-100',
+        badgeBg: 'bg-emerald-500',
+        pillBg: 'bg-emerald-600 text-white',
+        desc: 'Berhenti sejenak, tarik napas perlahan, lalu embuskan. Berikan waktu kepada dirimu untuk menjadi lebih tenang.',
+        extraHTML: `
+          <div class="mt-4 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex flex-col items-center">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-3">Simulasi Latihan Napas 4-2-4</span>
+            <div id="breathOrb" class="w-24 h-24 rounded-full bg-emerald-300 border-4 border-emerald-500 flex items-center justify-center text-emerald-950 font-extrabold text-xs text-center px-2 shadow-inner transition-transform duration-1000">
+              Siap Mulai
+            </div>
+            <p id="breathInstruction" class="text-xs sm:text-sm font-extrabold text-emerald-900 mt-3">
+              Tekan tombol di bawah untuk memulai panduan napas tenang!
+            </p>
+            <button type="button" onclick="startBreathingSimulation()" class="btn-3d mt-2.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs border border-emerald-800">
+              🌬️ Mulai Latihan Napas 4-2-4
+            </button>
+          </div>`
+      },
+      {
+        num: 3,
+        title: 'Pahami Penyebabnya',
+        mood: 'thinking',
+        border: 'border-sky-400',
+        bg: 'from-sky-50 to-blue-100',
+        badgeBg: 'bg-sky-500',
+        pillBg: 'bg-sky-600 text-white',
+        desc: 'Cari tahu kejadian atau pikiran yang membuatmu merasa marah, sedih, kecewa, atau takut.',
+        extraHTML: ''
+      },
+      {
+        num: 4,
+        title: 'Pilih Respons yang Tepat',
+        mood: 'idea',
+        border: 'border-purple-400',
+        bg: 'from-purple-50 to-violet-100',
+        badgeBg: 'bg-purple-500',
+        pillBg: 'bg-purple-600 text-white',
+        desc: 'Pikirkan tindakan sebelum melakukannya. Hindari membentak, memukul, atau menyakiti orang lain.',
+        extraHTML: ''
+      },
+      {
+        num: 5,
+        title: 'Ungkapkan Perasaan dengan Baik',
+        mood: 'speaking',
+        border: 'border-orange-400',
+        bg: 'from-amber-50 to-orange-100',
+        badgeBg: 'bg-orange-500',
+        pillBg: 'bg-orange-500 text-white',
+        desc: 'Sampaikan perasaan dengan jujur, sopan, dan tidak menyalahkan orang lain.',
+        extraHTML: `
+          <div class="mt-4 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-left">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-2">💬 Klik contoh kalimat baik untuk menyalinnya:</p>
+            <div class="space-y-2 text-xs sm:text-sm font-bold text-slate-700">
+              <button type="button" onclick="copyAssertiveSentence(this, 'Aku merasa sedih ketika kamu tidak mengajakku bermain.')"
+                class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 flex items-center justify-between gap-2 transition">
+                <span>"Aku merasa sedih ketika kamu tidak mengajakku bermain."</span>
+                <span class="shrink-0 text-xs font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-lg">📋 Salin</span>
+              </button>
+              <button type="button" onclick="copyAssertiveSentence(this, 'Aku kurang nyaman ketika kamu berbicara seperti itu.')"
+                class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 flex items-center justify-between gap-2 transition">
+                <span>"Aku kurang nyaman ketika kamu berbicara seperti itu."</span>
+                <span class="shrink-0 text-xs font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-lg">📋 Salin</span>
+              </button>
+              <button type="button" onclick="copyAssertiveSentence(this, 'Aku sedang marah, jadi aku ingin menenangkan diri terlebih dahulu.')"
+                class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 flex items-center justify-between gap-2 transition">
+                <span>"Aku sedang marah, jadi aku ingin menenangkan diri terlebih dahulu."</span>
+                <span class="shrink-0 text-xs font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-lg">📋 Salin</span>
+              </button>
+            </div>
+          </div>`
+      }
+    ];
+
+    const STORY_STEPS_PAGE5 = [
+      {
+        emoji: '😠',
+        label: 'Perasaan Andi',
+        mood: 'angry',
+        color: 'bg-rose-100 border-rose-400 text-rose-950',
+        desc: 'Andi merasa marah karena bukunya terjatuh.'
+      },
+      {
+        emoji: '🧠',
+        label: 'Apa yang sebaiknya dilakukan?',
+        mood: 'calm',
+        color: 'bg-emerald-100 border-emerald-400 text-emerald-950',
+        desc: 'Andi perlu berhenti sejenak dan menenangkan diri.'
+      },
+      {
+        emoji: '💡',
+        label: 'Pilihan tindakan',
+        mood: 'idea',
+        color: 'bg-purple-100 border-purple-400 text-purple-950',
+        desc: 'Andi bisa memahami bahwa Budi mungkin tidak sengaja melakukannya.'
+      },
+      {
+        emoji: '💬',
+        label: 'Cara berbicara',
+        mood: 'speaking',
+        color: 'bg-amber-100 border-amber-400 text-amber-950',
+        desc: '"Budi, lain kali hati-hati ya. Bukuku jadi berjatuhan."'
+      },
+      {
+        emoji: '❤️',
+        label: 'Hasilnya',
+        mood: 'happy',
+        color: 'bg-sky-100 border-sky-400 text-sky-950',
+        desc: 'Budi meminta maaf dan Andi dapat menyampaikan perasaannya dengan baik.'
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: 'Ketika merasa marah, apa yang sebaiknya dilakukan terlebih dahulu?',
+        options: [
+          'Membentak teman',
+          'Menenangkan diri',
+          'Membalas teman'
+        ],
+        correctIndex: 1,
+        explanation: 'Tepat sekali! Menenangkan diri terlebih dahulu membantu kita berpikir jernih sebelum bertindak atau berbicara.'
+      },
+      {
+        question: 'Manakah contoh kalimat yang paling baik dan sopan untuk mengungkapkan rasa kecewa kepada teman?',
+        options: [
+          '"Kamu memang teman yang egois dan tidak pernah peduli!"',
+          '"Terserah kamu saja, aku tidak mau bicara lagi!"',
+          '"Aku merasa sedih ketika kamu tidak mengajakku bermain."'
+        ],
+        correctIndex: 2,
+        explanation: 'Hebat! Menyampaikan perasaan dengan jujur dan sopan menggunakan kalimat "Aku merasa..." membuat orang lain lebih mudah memahami kita tanpa merasa diserang.'
+      },
+      {
+        question: 'Mengapa memendam emosi terus-menerus bukanlah cara mengelola emosi yang sehat?',
+        options: [
+          'Karena emosi yang dipendam bisa menumpuk dan meledak menjadi stres atau kemarahan besar di kemudian hari',
+          'Karena orang lain tidak akan pernah tahu kalau kita sedang marah',
+          'Karena manusia seharusnya hanya boleh merasakan emosi bahagia saja'
+        ],
+        correctIndex: 0,
+        explanation: 'Benar! Mengelola emosi bukan berarti memendamnya, melainkan mengenali, menenangkan diri, dan mengungkapkannya secara bijak.'
+      }
+    ];
+
+    /* =========================================================================
+       4. STATE APLIKASI & NAVIGASI HALAMAN
+       ========================================================================= */
+    let currentPage = 0;
+
+    // State Halaman 3 (Check-in Emosi)
+    let selectedCheckinMood = null;
+    let checkinReason = '';
+    let checkinSaved = false;
+
+    // State Halaman 5 (Simulasi Pilihan Andi)
+    let andiChoiceFeedback = '';
+
+    // State Halaman 6 (Kuis)
+    let quizIndex = 0;
+    let selectedOption = null;
+    let quizChecked = false;
+    let quizScore = 0;
+    let quizFinished = false;
+
+    // State Halaman 7 (Sertifikat Komitmen)
+    let studentName = '';
+    let breathingTimer = null;
+
+    function goToPage(pageIdx) {
+      if (pageIdx < 0 || pageIdx >= PAGES.length) return;
+      currentPage = pageIdx;
+      playTone('page');
+      renderApp();
+    }
+
+    function nextPage() {
+      if (currentPage < PAGES.length - 1) {
+        goToPage(currentPage + 1);
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        goToPage(currentPage - 1);
+      }
+    }
+
+    /* =========================================================================
+       5. MODAL POP-UP INTERAKTIF
+       ========================================================================= */
+    function openInfoModal({ badge = 'Penjelasan', title, body, mood = 'happy', customSVG = null, extraHTML = '' }) {
+      playTone('pop');
+      document.getElementById('modalBadge').textContent = badge;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+
+      const illContainer = document.getElementById('modalIllustration');
+      if (customSVG) {
+        illContainer.innerHTML = customSVG;
+      } else {
+        illContainer.innerHTML = getAnimeStudentSVG(mood, 130);
+      }
+
+      document.getElementById('modalExtra').innerHTML = extraHTML || '';
+
+      const modal = document.getElementById('infoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal(e) {
+      if (e.target.id === 'infoModal') {
+        forceCloseInfoModal();
+      }
+    }
+
+    function forceCloseInfoModal() {
+      playTone('pop');
+      if (breathingTimer) {
+        clearInterval(breathingTimer);
+        breathingTimer = null;
+      }
+      const modal = document.getElementById('infoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleTocModal() {
+      playTone('pop');
+      const modal = document.getElementById('tocModal');
+      if (modal.classList.contains('hidden')) {
+        renderTocList();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderTocList() {
+      const container = document.getElementById('tocList');
+      container.innerHTML = PAGES.map((p) => {
+        const active = p.id === currentPage;
+        return `
+          <button onclick="toggleTocModal(); goToPage(${p.id})"
+            class="w-full text-left px-4 py-3 rounded-2xl border-2 font-bold flex items-center justify-between transition ${
+              active
+                ? 'bg-amber-100 border-amber-400 text-amber-950'
+                : 'bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-700'
+            }">
+            <span>${p.title}</span>
+            <span class="text-xs px-2.5 py-1 rounded-full ${active ? 'bg-amber-400 text-amber-950' : 'bg-white text-slate-500'}">
+              ${p.shortTitle}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       6. RENDER SETIAP HALAMAN E-BOOK
+       ========================================================================= */
+    function renderPageContent() {
+      const vp = document.getElementById('pageViewport');
+
+      // HALAMAN 0: SAMPUL & KATA PENGANTAR INTERAKTIF
+      if (currentPage === 0) {
+        vp.innerHTML = `
+          <div class="page-enter flex-1 flex flex-col items-center justify-center text-center py-2">
+            <!-- Dekorasi Papan Kayu Utama -->
+            <div class="wood-board rounded-3xl px-6 sm:px-12 py-5 sm:py-6 max-w-2xl w-full mb-4">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm mb-2 shadow-sm">
+                ✨ E-Book Interaktif Bimbingan & Konseling • Siswa Kelas VIII SMP
+              </span>
+              <h2 class="text-3xl sm:text-5xl font-extrabold text-blue-900 wood-text-shadow leading-tight">
+                Yuk, Belajar Mengelola Emosi!
+              </h2>
+            </div>
+
+            <!-- Karakter Utama Anime Siswa SMP + Balon Kata Kata Pengantar -->
+            <div class="relative flex flex-col md:flex-row items-center justify-center gap-5 max-w-4xl w-full mb-5">
+              <div onclick="openPrefaceModal()" title="Klik karakter untuk membaca Kata Pengantar!"
+                class="interactive-card animate-float bg-white/90 p-4 rounded-3xl border-4 border-sky-300 shadow-lg flex flex-col items-center">
+                ${getAnimeStudentSVG('thumbsup', 155)}
+                <span class="mt-2 px-3 py-1 rounded-full bg-sky-100 text-sky-900 font-extrabold text-xs">
+                  💬 Klik Aku untuk Kata Pengantar!
+                </span>
+              </div>
+
+              <div class="bg-white/95 rounded-3xl p-5 border-3 border-amber-300 shadow-md text-left max-w-lg">
+                <div class="flex items-center justify-between mb-2">
+                  <p class="font-extrabold text-amber-900 text-base sm:text-lg">Halo, Teman-teman Kelas VIII! 👋</p>
+                  <button onclick="openPrefaceModal()" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+                    📖 Baca Kata Pengantar
+                  </button>
+                </div>
+                <p class="text-sm sm:text-base font-semibold text-slate-600 leading-relaxed mb-4">
+                  Masa remaja di bangku SMP penuh dengan warna perasaan. Di e-book interaktif ini, setiap gambar, ikon, dan kartu bisa kamu pencet untuk menemukan penjelasan, simulasi latihan napas, hingga kuis seru!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <button onclick="goToPage(1)" class="btn-3d flex-1 py-3 px-5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-amber-950 font-extrabold text-sm sm:text-base border-2 border-amber-700 flex items-center justify-center gap-2">
+                    <span>🚀 Mulai Membaca (Bab 1)</span>
+                  </button>
+                  <button onclick="toggleTocModal()" class="btn-3d py-3 px-4 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-950 font-extrabold text-sm border-2 border-sky-400 flex items-center justify-center gap-1.5">
+                    <span>📚 Daftar Isi</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pintasan Cepat ke 7 Bab -->
+            <div class="w-full max-w-4xl">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Pilih langsung Bab yang ingin kamu pelajari:</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+                ${PAGES.slice(1).map(p => `
+                  <button onclick="goToPage(${p.id})" class="interactive-card bg-white hover:bg-amber-50 border-2 border-amber-300 rounded-2xl p-2.5 text-center shadow-sm">
+                    <span class="block text-xs font-extrabold text-amber-700">${p.shortTitle}</span>
+                    <span class="block text-xs font-bold text-slate-700 line-clamp-1 mt-0.5">${p.title.replace(/^Bab \d+:\s*/, '')}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // HALAMAN 1: BAB 1 — MENGENAL DUNIA EMOSI
+      if (currentPage === 1) {
+        vp.innerHTML = `
+          <div class="page-enter flex-1 flex flex-col justify-between">
+            <div class="text-center mb-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-extrabold text-xs mb-1">Bab 1 dari 7</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Mengenal Dunia Emosi</h2>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600 max-w-2xl mx-auto mt-1">
+                Emosi adalah reaksi alami tubuh dan pikiran kita terhadap suatu peristiwa. Sama seperti cuaca yang berubah-ubah, kita memiliki enam emosi dasar!
+              </p>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-900 bg-amber-100/95 inline-block px-4 py-1 rounded-full border border-amber-300 mt-2">
+                👆 Klik salah satu ikon ekspresi emosi untuk melihat penjelasan & contohnya!
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+              <!-- Ilustrasi Siswa di Kiri + Box Tahukah Kamu -->
+              <div class="lg:col-span-4 flex flex-col items-center justify-center bg-white/90 rounded-3xl p-4 border-3 border-sky-300 shadow-md">
+                <div class="animate-float">
+                  ${getAnimeStudentSVG('happy', 135)}
+                </div>
+                <button onclick="openDidYouKnowPage1()"
+                  class="interactive-card mt-3 w-full text-center bg-gradient-to-r from-sky-50 to-indigo-50 hover:from-sky-100 hover:to-indigo-100 px-4 py-3 rounded-2xl border-2 border-sky-300 shadow-sm">
+                  <span class="block text-xs font-extrabold text-sky-800 uppercase">💡 Tahukah Kamu? (Klik Aku!)</span>
+                  <span class="block text-xs font-bold text-slate-700 mt-0.5">
+                    Apakah ada emosi yang "jahat" atau "salah"? Klik untuk tahu jawabannya!
+                  </span>
+                </button>
+              </div>
+
+              <!-- 6 Kartu Ekspresi Emosi Interaktif -->
+              <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                ${EMOTIONS_PAGE1.map((em, idx) => `
+                  <div onclick="openEmotionPage1(${idx})"
+                    class="interactive-card rounded-3xl border-3 p-4 flex flex-col items-center justify-center text-center shadow-md ${em.bg}">
+                    <div class="text-4xl sm:text-5xl mb-2 drop-shadow-sm transform transition">${em.emoji}</div>
+                    <span class="px-3.5 py-1 rounded-full text-sm font-extrabold ${em.badgeColor} shadow-sm">
+                      ${em.label}
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-600 mt-2">Klik untuk detail ✨</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // HALAMAN 2: BAB 2 — MENGAPA KITA BISA MERASAKAN EMOSI?
+      if (currentPage === 2) {
+        vp.innerHTML = `
+          <div class="page-enter flex-1 flex flex-col justify-between">
+            <div class="text-center mb-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-extrabold text-xs mb-1">Bab 2 dari 7</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Mengapa Kita Bisa Merasakan Emosi?</h2>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600 max-w-2xl mx-auto mt-1">
+                Dua orang yang mengalami kejadian sama bisa merasakan emosi berbeda tergantung cara pandangnya. Klik ketiga ilustrasi situasi siswa SMP di bawah ini!
+              </p>
+            </div>
+
+            <!-- 3 Kartu Situasi Kehidupan Siswa SMP -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 my-auto">
+              ${SITUATIONS_PAGE2.map((sit, i) => `
+                <div onclick="openSituationPage2(${i})"
+                  class="interactive-card rounded-3xl border-3 p-5 flex flex-col items-center text-center shadow-md ${sit.cardBg}">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/85 text-slate-700 mb-3 shadow-sm">
+                    ${sit.tag}
+                  </span>
+                  <div class="bg-white/90 rounded-2xl p-3 border-2 border-white shadow-inner mb-3 flex items-center justify-center">
+                    ${sit.iconSVG}
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mb-1">${sit.title}</h3>
+                  <span class="text-xs font-extrabold text-amber-800 bg-white/80 px-3 py-1 rounded-full mt-auto">
+                    👆 Klik Gambar Ini
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Tombol Tambahan Menonjol: Apa yang Memengaruhi Emosiku? -->
+            <div class="mt-6 flex flex-col items-center">
+              <button onclick="openInfluencesModal()"
+                class="btn-3d animate-pulse-soft px-6 sm:px-8 py-3.5 rounded-2xl bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-400 text-amber-950 font-extrabold text-base sm:text-lg border-3 border-amber-700 flex items-center gap-2.5 shadow-lg">
+                <span class="text-2xl">💡</span>
+                <span>Apa yang Memengaruhi Emosiku?</span>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // HALAMAN 3: BAB 3 — CERMIN DIRI: KENALI EMOSIMU!
+      if (currentPage === 3) {
+        const checkinMoods = [
+          { emoji: '😊', label: 'Bahagia', color: 'bg-amber-100 border-amber-400 text-amber-950', advice: 'Wah, senang sekali mendengarnya! Nikmati momen bahagiamu hari ini dan bagikan energi positif kepada teman-temanmu ya!' },
+          { emoji: '😢', label: 'Sedih', color: 'bg-sky-100 border-sky-400 text-sky-950', advice: 'Tidak apa-apa merasa sedih. Tarik napas perlahan, dan jika perlu ceritakan perasaanmu kepada orang tua, guru BK, atau sahabat tepercaya.' },
+          { emoji: '😠', label: 'Marah', color: 'bg-rose-100 border-rose-400 text-rose-950', advice: 'Rasa marah itu wajar. Yuk berhenti sejenak, hitung sampai 10 sambil tarik napas dalam sebelum berbicara agar tidak menyakiti siapa pun.' },
+          { emoji: '😨', label: 'Takut', color: 'bg-purple-100 border-purple-400 text-purple-950', advice: 'Kamu berani karena mau mengakui rasa takutmu! Tenangkan dirimu dan fokuslah pada langkah kecil yang bisa kamu kendalikan.' },
+          { emoji: '😔', label: 'Kecewa', color: 'bg-indigo-100 border-indigo-400 text-indigo-950', advice: 'Kecewa adalah bagian dari proses belajar. Beri waktu dirimu untuk menerima keadaan, lalu coba lagi dengan semangat baru!' },
+          { emoji: '😌', label: 'Tenang', color: 'bg-emerald-100 border-emerald-400 text-emerald-950', advice: 'Luar biasa! Perasaan tenang membuat pikiranmu jernih dan siap menjalani aktivitas belajar dengan baik.' }
+        ];
+
+        const activeMoodObj = checkinMoods.find(m => m.label === selectedCheckinMood);
+
+        vp.innerHTML = `
+          <div class="page-enter flex-1 flex flex-col justify-between">
+            <div class="text-center mb-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-extrabold text-xs mb-1">Bab 3 dari 7</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Cermin Diri: Kenali Emosimu!</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch my-auto">
+              <!-- Kiri: Karakter Siswa Bercermin + 4 Ikon Pertanyaan Refleksi -->
+              <div class="lg:col-span-5 bg-white/90 rounded-3xl p-4 sm:p-5 border-3 border-amber-300 shadow-md flex flex-col items-center justify-between">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full mb-2">
+                  🪞 Klik 4 Ikon di Sekitar Cermin
+                </p>
+
+                <!-- Ilustrasi Cermin + Siswa -->
+                <div class="relative flex items-center justify-center my-2">
+                  <div class="w-40 h-44 rounded-t-full rounded-b-3xl bg-gradient-to-b from-sky-100 to-white border-4 border-amber-500 shadow-inner flex flex-col items-center justify-end overflow-hidden pt-2">
+                    ${getAnimeStudentSVG('thinking', 135)}
+                  </div>
+                </div>
+
+                <!-- 4 Tombol Ikon Cermin -->
+                <div class="grid grid-cols-2 gap-2.5 w-full mt-2">
+                  <button onclick="openMirrorModal('Ikon Hati ❤️', 'Apa yang sedang aku rasakan?', 'happy')"
+                    class="interactive-card p-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 flex items-center gap-2 text-left">
+                    <span class="text-2xl">❤️</span>
+                    <span class="text-xs font-extrabold text-rose-950">Ikon Hati</span>
+                  </button>
+
+                  <button onclick="openMirrorModal('Ikon Tanda Tanya ❓', 'Mengapa aku merasakan hal tersebut?', 'thinking')"
+                    class="interactive-card p-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 flex items-center gap-2 text-left">
+                    <span class="text-2xl">❓</span>
+                    <span class="text-xs font-extrabold text-sky-950">Tanda Tanya</span>
+                  </button>
+
+                  <button onclick="openMirrorModal('Ikon Kepala 🧠', 'Apa yang sedang aku pikirkan?', 'idea')"
+                    class="interactive-card p-2.5 rounded-2xl bg-purple-50 hover:bg-purple-100 border-2 border-purple-300 flex items-center gap-2 text-left">
+                    <span class="text-2xl">🧠</span>
+                    <span class="text-xs font-extrabold text-purple-950">Ikon Kepala</span>
+                  </button>
+
+                  <button onclick="openMirrorModal('Ikon Buku Catatan 📓', 'Tuliskan perasaan dan penyebabnya.', 'speaking')"
+                    class="interactive-card p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 flex items-center gap-2 text-left">
+                    <span class="text-2xl">📓</span>
+                    <span class="text-xs font-extrabold text-amber-950">Buku Catatan</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kanan: Aktivitas Interaktif Check-in Emosi Hari Ini -->
+              <div class="lg:col-span-7 bg-white/95 rounded-3xl p-5 border-3 border-emerald-300 shadow-md flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-extrabold text-xs">✍️ Aktivitas Interaktif</span>
+                  </div>
+                  <h3 class="text-xl font-extrabold text-slate-800 mb-1">Bagaimana perasaanmu hari ini?</h3>
+                  <p class="text-xs sm:text-sm font-semibold text-slate-500 mb-3">Pilih perasaanmu saat ini:</p>
+
+                  <!-- Pilihan 6 Perasaan -->
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4">
+                    ${checkinMoods.map(m => {
+                      const isSelected = selectedCheckinMood === m.label;
+                      return `
+                        <button onclick="selectCheckinMood('${m.label}')"
+                          class="interactive-card px-3 py-2.5 rounded-2xl border-2 font-extrabold text-sm flex items-center justify-center gap-2 ${m.color} ${isSelected ? 'ring-4 ring-amber-400 scale-[1.03]' : 'opacity-90'}">
+                          <span class="text-xl">${m.emoji}</span>
+                          <span>${m.label}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <!-- Input Penyebab -->
+                  <label class="block text-sm font-extrabold text-slate-700 mb-1.5" for="reasonInput">
+                    Apa penyebabnya?
+                  </label>
+                  <input id="reasonInput" type="text" value="${checkinReason.replace(/"/g, '&quot;')}"
+                    oninput="checkinReason = this.value"
+                    placeholder="Contoh: Aku senang karena berhasil menyelesaikan tugas kelompok..."
+                    class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-emerald-500 focus:outline-none text-sm font-semibold text-slate-800 bg-slate-50" />
+                </div>
+
+                <div class="mt-4">
+                  <button onclick="saveCheckinJournal()"
+                    class="btn-3d w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-extrabold text-sm sm:text-base border-2 border-emerald-700">
+                    💾 Simpan Jurnal Emosiku
+                  </button>
+
+                  ${checkinSaved && activeMoodObj ? `
+                    <div class="modal-enter mt-3 p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-left">
+                      <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs font-extrabold text-amber-800 uppercase">✨ Kartu Refleksi Personalmu:</p>
+                        <button type="button" onclick="copyCheckinCard()" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950">
+                          📋 Salin Kartu
+                        </button>
+                      </div>
+                      <p class="text-sm font-extrabold text-slate-800 mt-1">
+                        Perasaanmu: ${activeMoodObj.emoji} ${activeMoodObj.label}
+                        ${checkinReason.trim() ? `— Karena: "${checkinReason.trim()}"` : ''}
+                      </p>
+                      <p class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">${activeMoodObj.advice}</p>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // HALAMAN 4: BAB 4 — 5 CARA MENGELOLA EMOSI DENGAN SEHAT
+      if (currentPage === 4) {
+        vp.innerHTML = `
+          <div class="page-enter flex-1 flex flex-col justify-between">
+            <!-- Header Atas: Karakter + Papan Kayu + Kotak Penjelasan Pojok Kanan -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center mb-4">
+              <!-- Kiri: Karakter SMP + Papan Kayu -->
+              <div class="lg:col-span-7 flex flex-col sm:flex-row items-center gap-3">
+                <div class="hidden sm:block shrink-0 animate-float">
+                  ${getAnimeStudentSVG('thumbsup', 105)}
+                </div>
+                <div class="flex-1 text-center">
+                  <div class="wood-board rounded-2xl px-4 py-2.5 mb-2">
+                    <span class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-950/90">Bab 4 dari 7</span>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-blue-900 wood-text-shadow leading-tight">
+                      Yuk, Belajar Mengelola Emosi!
+                    </h2>
+                  </div>
+                  <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-300 border-2 border-amber-600 rounded-full px-4 py-1.5 shadow-sm">
+                    <span class="text-xs sm:text-sm font-extrabold text-amber-950">
+                      Klik salah satu gambar untuk mengetahui 5 cara mengelola emosi dengan baik!
+                    </span>
+                    <span class="text-base">👆</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kanan: Kotak Catatan Wajar Merasakan Emosi -->
+              <div class="lg:col-span-5 bg-white/95 rounded-2xl p-3.5 border-2 border-sky-300 shadow-sm relative">
+                <p class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed text-center">
+                  Setiap orang pasti pernah merasa marah, sedih, kecewa, atau kesal. Perasaan tersebut adalah hal yang wajar. Namun, kita perlu belajar mengelolanya agar tidak merugikan diri sendiri maupun orang lain.
+                </p>
+                <span class="absolute -bottom-2 -right-2 text-lg">💗</span>
+              </div>
+            </div>
+
+            <!-- 5 KARTU BERJAJAR BERNOMOR 1 - 5 SESUAI GAMBAR REFERENSI -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 my-auto">
+              ${FIVE_STEPS_PAGE4.map((step, idx) => `
+                <div onclick="openStepPage4(${idx})"
+                  class="interactive-card relative rounded-3xl border-3 ${step.border} bg-gradient-to-b ${step.bg} pt-6 pb-3.5 px-3 flex flex-col items-center text-center shadow-md mt-2">
+                  <!-- Badge Nomor Lingkaran di Atas -->
+                  <div class="absolute -top-4 w-9 h-9 rounded-full ${step.badgeBg} text-white font-display font-extrabold text-lg flex items-center justify-center border-2 border-white shadow">
+                    ${step.num}
+                  </div>
+
+                  <!-- Ilustrasi Siswa Anime -->
+                  <div class="bg-white/80 rounded-2xl p-2 mb-2.5 border border-white shadow-inner">
+                    ${getAnimeStudentSVG(step.mood, 102)}
+                  </div>
+
+                  <!-- Label Pil Bawah -->
+                  <div class="w-full py-2 px-2.5 rounded-2xl ${step.pillBg} font-extrabold text-xs sm:text-sm shadow-sm leading-tight mt-auto">
+                    ${step.title}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- KOTAK PENGINGAT "INGAT!" DI BAGIAN BAWAH -->
+            <div class="mt-4 bg-white/95 rounded-2xl p-3.5 border-3 border-amber-400 shadow-md flex flex-col sm:flex-row items-center gap-3">
+              <div class="shrink-0 px-4 py-2 rounded-xl bg-blue-700 text-white font-display font-extrabold text-lg sm:text-xl tracking-wide shadow transform -rotate-2">
+                INGAT!
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed flex-1 text-center sm:text-left">
+                Mengelola emosi bukan berarti harus memendam perasaan. Kita boleh merasakan berbagai emosi, tetapi kita perlu belajar mengungkapkannya dan mengendalikannya dengan cara yang tepat.
+              </p>
+              <div class="shrink-0 px-3.5 py-1.5 rounded-full bg-amber-300 border-2 border-amber-600 text-amber-950 font-extrabold text-xs">
+                Kenali Emosimu, Kelola dengan Bijak!
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // HALAMAN 5: BAB 5 — STUDI KASUS: CERITA ANDI DAN BUDI
+      if (currentPage === 5) {
+        vp.innerHTML = `
+          <div class="page-enter flex-1 flex flex-col justify-between">
+            <div class="text-center mb-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-800 font-extrabold text-xs mb-1">Bab 5 dari 7 • Studi Kasus</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Contoh dalam Kehidupan Sehari-hari</h2>
+            </div>
+
+            <!-- Kotak Cerita Bergambar: Andi dan Budi -->
+            <div class="bg-white/95 rounded-3xl p-4 sm:p-5 border-3 border-amber-400 shadow-md mb-4">
+              <div class="flex flex-col md:flex-row items-center gap-4">
+                <!-- Ilustrasi Adegan Andi & Budi di Kelas -->
+                <div class="shrink-0 flex items-center gap-2 bg-amber-50 px-4 py-3 rounded-2xl border-2 border-amber-200">
+                  <div class="text-center">
+                    ${getAnimeStudentSVG('angry', 90)}
+                    <span class="block text-xs font-extrabold text-rose-700 mt-1">Andi</span>
+                  </div>
+                  <div class="text-center px-1">
+                    <span class="text-2xl block">📚💥</span>
+                    <span class="text-[10px] font-extrabold text-slate-500">Buku Jatuh</span>
+                  </div>
+                  <div class="text-center">
+                    ${getAnimeStudentSVG('surprised', 90)}
+                    <span class="block text-xs font-extrabold text-sky-700 mt-1">Budi</span>
+                  </div>
+                </div>
+
+                <!-- Teks Narasi Cerita -->
+                <div class="flex-1 text-center md:text-left">
+                  <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-amber-950 font-extrabold text-xs mb-1.5">
+                    📖 Cerita: Andi dan Budi
+                  </span>
+                  <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+                    "Budi tidak sengaja menyenggol meja Andi hingga buku-bukunya terjatuh. Andi merasa kesal dan ingin membentak Budi."
+                  </p>
+                  <p class="text-xs sm:text-sm font-extrabold text-amber-700 mt-1.5">
+                    👇 Klik setiap kartu tahapan di bawah ini untuk melihat bagaimana Andi mengelola emosinya!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 Kartu Alur Interaktif -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 my-auto">
+              ${STORY_STEPS_PAGE5.map((st, idx) => `
+                <button onclick="openStoryStepPage5(${idx})"
+                  class="interactive-card rounded-3xl border-3 p-4 flex flex-col items-center text-center shadow-md ${st.color}">
+                  <span class="text-xs font-extrabold uppercase opacity-75 mb-1">Langkah ${idx + 1}</span>
+                  <span class="text-3xl sm:text-4xl mb-2">${st.emoji}</span>
+                  <span class="font-extrabold text-sm leading-snug">${st.label}</span>
+                  <span class="mt-2 text-[11px] font-bold bg-white/80 px-2.5 py-0.5 rounded-full">Klik detail</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Mini Simulasi Pilihan Tindakan -->
+            <div class="mt-4 bg-sky-50/95 rounded-2xl p-3.5 border-2 border-sky-300 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div class="text-center sm:text-left">
+                <span class="text-xs font-extrabold uppercase text-sky-800 block">🎮 Simulasi Cepat: Kalau kamu jadi Andi, mana yang kamu pilih?</span>
+                ${andiChoiceFeedback ? `<p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">${andiChoiceFeedback}</p>` : `<p class="text-xs font-semibold text-slate-600">Coba tekan salah satu tombol pilihan di samping!</p>`}
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="chooseAndiAction('yell')" class="btn-3d px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-950 font-extrabold text-xs border border-rose-400">
+                  😠 Langsung Membentak
+                </button>
+                <button onclick="chooseAndiAction('calm')" class="btn-3d px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-extrabold text-xs border border-emerald-400">
+                  😌 Tenang & Tegur Sopan
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // HALAMAN 6: BAB 6 — KUIS INTERAKTIF
+      if (currentPage === 6) {
+        if (quizFinished) {
+          vp.innerHTML = `
+            <div class="page-enter flex-1 flex flex-col items-center justify-center text-center">
+              <div class="bg-white/95 rounded-3xl p-6 sm:p-8 border-4 border-amber-400 shadow-xl max-w-lg w-full">
+                <div class="animate-float flex justify-center mb-3">
+                  ${getAnimeStudentSVG('thumbsup', 140)}
+                </div>
+                <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-extrabold text-xs">
+                  🎉 Kuis Selesai!
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-2">
+                  Skor Kamu: ${quizScore} dari ${QUIZ_QUESTIONS.length}
+                </h2>
+                <div class="text-2xl my-2">
+                  ${'⭐'.repeat(quizScore)}${'☆'.repeat(QUIZ_QUESTIONS.length - quizScore)}
+                </div>
+                <p class="text-sm sm:text-base font-bold text-slate-600 mt-1 mb-6">
+                  ${quizScore === 3
+                    ? 'Luar biasa! Kamu sudah sangat paham cara mengenali dan mengelola emosi dengan sehat! 🌟'
+                    : 'Bagus sekali! Kamu sudah berlatih memahami cara mengelola emosi dengan bijak. Terus berlatih ya! 💪'}
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                  <button onclick="resetQuiz()" class="btn-3d px-5 py-3 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-950 font-extrabold text-sm border-2 border-sky-400">
+                    🔄 Ulangi Kuis
+                  </button>
+                  <button onclick="goToPage(7)" class="btn-3d px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-sm border-2 border-amber-600">
+                    Lanjut ke Bab 7 (Penutup) ➡️
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const q = QUIZ_QUESTIONS[quizIndex];
+        vp.innerHTML = `
+          <div class="page-enter flex-1 flex flex-col justify-between max-w-3xl mx-auto w-full">
+            <div class="text-center mb-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs mb-1">Bab 6 dari 7 • Kuis Interaktif</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Seberapa Baik Kamu Mengenali Emosi?</h2>
+            </div>
+
+            <div id="quizCardBox" class="relative bg-white/95 rounded-3xl p-5 sm:p-7 border-3 border-indigo-300 shadow-lg my-auto overflow-hidden">
+              <!-- Indikator Pertanyaan -->
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-indigo-600 text-white font-extrabold text-xs sm:text-sm">
+                  Pertanyaan ${quizIndex + 1} dari ${QUIZ_QUESTIONS.length}
+                </span>
+                <span class="text-xs font-extrabold text-slate-500">Skor saat ini: ${quizScore}</span>
+              </div>
+
+              <!-- Soal -->
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mb-5 leading-snug">
+                ${q.question}
+              </h3>
+
+              <!-- Pilihan Jawaban -->
+              <div class="space-y-3 mb-5">
+                ${q.options.map((opt, idx) => {
+                  let btnStyle = 'bg-slate-50 hover:bg-amber-50 border-slate-300 text-slate-800';
+                  if (quizChecked) {
+                    if (idx === q.correctIndex) {
+                      btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-extrabold';
+                    } else if (idx === selectedOption && idx !== q.correctIndex) {
+                      btnStyle = 'bg-rose-100 border-rose-500 text-rose-950';
+                    } else {
+                      btnStyle = 'bg-slate-50 border-slate-200 text-slate-400';
+                    }
+                  } else if (selectedOption === idx) {
+                    btnStyle = 'bg-amber-100 border-amber-500 text-amber-950 ring-2 ring-amber-300';
+                  }
+
+                  return `
+                    <button onclick="selectQuizOption(${idx})" ${quizChecked ? 'disabled' : ''}
+                      class="w-full text-left p-4 rounded-2xl border-2 font-bold text-sm sm:text-base transition flex items-center justify-between gap-3 ${btnStyle}">
+                      <span>${opt}</span>
+                      ${quizChecked && idx === q.correctIndex ? '<span class="text-xl">✅</span>' : ''}
+                      ${quizChecked && idx === selectedOption && idx !== q.correctIndex ? '<span class="text-xl">❌</span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Umpan Balik Jawaban -->
+              ${quizChecked ? `
+                <div class="modal-enter p-4 rounded-2xl mb-4 border-2 ${selectedOption === q.correctIndex ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-amber-50 border-amber-400 text-amber-950'}">
+                  <p class="font-extrabold text-sm mb-1">
+                    ${selectedOption === q.correctIndex ? '🎉 Jawabanmu Benar!' : '💡 Yuk Cermati Lagi!'}
+                  </p>
+                  <p class="text-xs sm:text-sm font-semibold">${q.explanation}</p>
+                </div>
+              ` : ''}
+
+              <!-- Tombol Aksi Kuis -->
+              <div class="flex justify-end">
+                ${!quizChecked ? `
+                  <button onclick="checkQuizAnswer()" ${selectedOption === null ? 'disabled' : ''}
+                    class="btn-3d px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-extrabold text-sm sm:text-base border-2 border-indigo-800">
+                    Periksa Jawaban ✔️
+                  </button>
+                ` : `
+                  <button onclick="nextQuizQuestion()"
+                    class="btn-3d px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm sm:text-base border-2 border-emerald-700">
+                    ${quizIndex < QUIZ_QUESTIONS.length - 1 ? 'Pertanyaan Berikutnya ➡️' : 'Lihat Hasil Kuis 🏆'}
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // HALAMAN 7: BAB 7 — REFLEKSI DIRI DAN PENUTUP
+      if (currentPage === 7) {
+        vp.innerHTML = `
+          <div class="page-enter flex-1 flex flex-col justify-between">
+            <div class="text-center mb-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs mb-1">Bab 7 dari 7 • Penutup</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Refleksi Diri dan Penutup</h2>
+              <p class="text-sm font-bold text-slate-600 mt-1">Klik setiap kartu di bawah ini untuk merangkum pembelajaranmu hari ini!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+              <!-- Ilustrasi Siswa Tersenyum Bahagia + Lencana Komitmen -->
+              <div class="lg:col-span-4 bg-white/95 rounded-3xl p-4 border-3 border-amber-300 shadow-md flex flex-col items-center text-center">
+                <div class="animate-float">
+                  ${getAnimeStudentSVG('thumbsup', 135)}
+                </div>
+                <div class="mt-2 bg-amber-50 px-3.5 py-2.5 rounded-2xl border border-amber-200 w-full">
+                  <p class="text-sm font-extrabold text-amber-950">Selamat! 🎓</p>
+                  <p class="text-xs font-semibold text-slate-600 mt-0.5 mb-2">
+                    Tuliskan namamu untuk mencetak Lencana Pengelola Emosi Hebat:
+                  </p>
+                  <input type="text" value="${studentName.replace(/"/g, '&quot;')}" oninput="studentName = this.value"
+                    placeholder="Ketik namamu di sini..."
+                    class="w-full px-3 py-1.5 rounded-xl border border-amber-400 text-xs font-bold text-center bg-white focus:outline-none" />
+                  <button onclick="openCertificateModal()" class="btn-3d mt-2 w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-xs border border-amber-600">
+                    🏅 Lihat Lencana Komitmenku
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4 Kartu Interaktif Refleksi & Beranda -->
+              <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button onclick="openReflectionModal('❤️ Apa yang aku pelajari?', 'Aku belajar bahwa setiap emosi itu wajar dan perlu dikelola dengan sehat.', 'happy')"
+                  class="interactive-card rounded-3xl p-5 bg-gradient-to-br from-rose-50 to-pink-100 border-3 border-rose-400 text-left shadow-md flex flex-col justify-between">
+                  <span class="text-3xl mb-2">❤️</span>
+                  <h3 class="text-lg font-extrabold text-rose-950">Apa yang aku pelajari?</h3>
+                  <span class="text-xs font-bold text-rose-700 mt-2">Klik untuk membuka refleksi ✨</span>
+                </button>
+
+                <button onclick="openReflectionModal('🌱 Apa yang akan aku lakukan?', 'Aku akan berusaha mengenali, menenangkan, dan mengungkapkan perasaanku dengan baik.', 'calm')"
+                  class="interactive-card rounded-3xl p-5 bg-gradient-to-br from-emerald-50 to-green-100 border-3 border-emerald-400 text-left shadow-md flex flex-col justify-between">
+                  <span class="text-3xl mb-2">🌱</span>
+                  <h3 class="text-lg font-extrabold text-emerald-950">Apa yang akan aku lakukan?</h3>
+                  <span class="text-xs font-bold text-emerald-700 mt-2">Klik untuk membuka komitmen ✨</span>
+                </button>
+
+                <button onclick="openReflectionModal('⭐ Pesan motivasi', 'Tidak apa-apa merasakan berbagai emosi. Yang penting, kita belajar mengelolanya dengan bijak!', 'idea')"
+                  class="interactive-card rounded-3xl p-5 bg-gradient-to-br from-amber-50 to-yellow-100 border-3 border-amber-400 text-left shadow-md flex flex-col justify-between">
+                  <span class="text-3xl mb-2">⭐</span>
+                  <h3 class="text-lg font-extrabold text-amber-950">Pesan motivasi</h3>
+                  <span class="text-xs font-bold text-amber-800 mt-2">Klik untuk pesan penyemangat ✨</span>
+                </button>
+
+                <button onclick="goToPage(0)"
+                  class="interactive-card rounded-3xl p-5 bg-gradient-to-br from-sky-100 to-blue-200 border-3 border-sky-500 text-left shadow-md flex flex-col justify-between">
+                  <span class="text-3xl mb-2">🏠</span>
+                  <h3 class="text-lg font-extrabold text-sky-950">Kembali ke beranda</h3>
+                  <span class="text-xs font-bold text-sky-800 mt-2">Kembali ke halaman utama e-book ➡️</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       7. HANDLER INTERAKSI TIAP HALAMAN
+       ========================================================================= */
+    function openPrefaceModal() {
+      openInfoModal({
+        badge: '📖 Kata Pengantar',
+        title: 'Selamat Datang di E-Book Interaktif!',
+        body: 'Semua perasaan—senang, sedih, marah, takut, maupun kecewa—adalah hal yang sangat wajar. Mengelola emosi BUKAN berarti memendam perasaan, melainkan belajar mengenalinya dan mengungkapkannya dengan cara yang bijak tanpa menyakiti diri sendiri maupun orang lain.',
+        mood: 'thumbsup'
+      });
+    }
+
+    function openDidYouKnowPage1() {
+      openInfoModal({
+        badge: '💡 Tahukah Kamu?',
+        title: 'Tidak Ada Emosi yang "Salah"',
+        body: 'Setiap emosi memiliki fungsi penting! Rasa takut melindungi kita dari bahaya, rasa sedih membantu kita menghargai hal-hal berharga, dan rasa marah memberi sinyal saat ada batasan atau keadilan yang dilanggar. Yang perlu kita atur adalah cara kita meresponsnya.',
+        mood: 'idea'
+      });
+    }
+
+    function openEmotionPage1(idx) {
+      const em = EMOTIONS_PAGE1[idx];
+      openInfoModal({
+        badge: `Ekspresi Emosi ${em.emoji}`,
+        title: `Emosi ${em.label}`,
+        body: em.desc,
+        mood: em.mood
+      });
+    }
+
+    function openSituationPage2(idx) {
+      const sit = SITUATIONS_PAGE2[idx];
+      openInfoModal({
+        badge: sit.tag,
+        title: sit.title,
+        body: sit.desc,
+        mood: sit.mood
+      });
+    }
+
+    function openInfluencesModal() {
+      const extraList = `
+        <div class="text-left space-y-2 mt-2 max-h-56 overflow-y-auto pr-1">
+          ${EMOTION_INFLUENCES_PAGE2.map(item => `
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300">
+              <p class="text-xs sm:text-sm font-extrabold text-amber-950">${item.icon} ${item.title}</p>
+              <p class="text-xs font-semibold text-slate-700 mt-0.5">${item.detail}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      openInfoModal({
+        badge: '💡 5 Faktor Pemicu',
+        title: 'Apa yang Memengaruhi Emosiku?',
+        body: 'Emosi dapat muncul karena berbagai hal di bawah ini:',
+        mood: 'idea',
+        extraHTML: extraList
+      });
+    }
+
+    function openMirrorModal(title, body, mood) {
+      openInfoModal({
+        badge: '🪞 Refleksi Cermin',
+        title: title,
+        body: body,
+        mood: mood
+      });
+    }
+
+    function selectCheckinMood(label) {
+      playTone('pop');
+      selectedCheckinMood = label;
+      checkinSaved = false;
+      renderPageContent();
+    }
+
+    function saveCheckinJournal() {
+      if (!selectedCheckinMood) {
+        openInfoModal({
+          badge: 'Catatan',
+          title: 'Pilih Perasaanmu Dulu Ya 😊',
+          body: 'Silakan klik salah satu tombol perasaan (Bahagia, Sedih, Marah, Takut, Kecewa, atau Tenang) sebelum menyimpan jurnalmu.',
+          mood: 'thinking'
+        });
+        return;
+      }
+      playTone('success');
+      checkinSaved = true;
+      renderPageContent();
+    }
+
+    function copyCheckinCard() {
+      const text = `Jurnal Emosiku Hari Ini: Aku merasa ${selectedCheckinMood}${checkinReason.trim() ? ' karena ' + checkinReason.trim() : ''}.`;
+      copyTextFallback(text);
+      playTone('success');
+    }
+
+    function openStepPage4(idx) {
+      const step = FIVE_STEPS_PAGE4[idx];
+      openInfoModal({
+        badge: `Langkah ${step.num} dari 5`,
+        title: `${step.num}. ${step.title}`,
+        body: step.desc,
+        mood: step.mood,
+        extraHTML: step.extraHTML
+      });
+    }
+
+    function startBreathingSimulation() {
+      if (breathingTimer) clearInterval(breathingTimer);
+      playTone('pop');
+      const orb = document.getElementById('breathOrb');
+      const inst = document.getElementById('breathInstruction');
+      if (!orb || !inst) return;
+
+      let sec = 0;
+      const updatePhase = () => {
+        const cycle = sec % 10; // 4s tarik, 2s tahan, 4s embuskan
+        if (cycle < 4) {
+          orb.style.transform = 'scale(1.22)';
+          orb.style.backgroundColor = '#34d399';
+          orb.textContent = `Tarik (${4 - cycle})`;
+          inst.textContent = '🌬️ Tarik napas perlahan melalui hidung...';
+        } else if (cycle < 6) {
+          orb.style.transform = 'scale(1.22)';
+          orb.style.backgroundColor = '#6ee7b7';
+          orb.textContent = `Tahan (${6 - cycle})`;
+          inst.textContent = '⏸️ Tahan napas sebentar dengan rileks...';
+        } else {
+          orb.style.transform = 'scale(0.85)';
+          orb.style.backgroundColor = '#a7f3d0';
+          orb.textContent = `Embuskan (${10 - cycle})`;
+          inst.textContent = '🍃 Embuskan napas perlahan lewat mulut...';
+        }
+        sec++;
+      };
+
+      updatePhase();
+      breathingTimer = setInterval(updatePhase, 1000);
+    }
+
+    function copyAssertiveSentence(btnEl, sentence) {
+      copyTextFallback(sentence);
+      playTone('success');
+      const badge = btnEl.querySelector('span:last-child');
+      if (badge) {
+        const oldText = badge.textContent;
+        badge.textContent = '✅ Tersalin!';
+        setTimeout(() => { badge.textContent = oldText; }, 1500);
+      }
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    function openStoryStepPage5(idx) {
+      const st = STORY_STEPS_PAGE5[idx];
+      openInfoModal({
+        badge: `Cerita Andi & Budi • Tahap ${idx + 1}`,
+        title: `${st.emoji} ${st.label}`,
+        body: st.desc,
+        mood: st.mood
+      });
+    }
+
+    function chooseAndiAction(type) {
+      if (type === 'yell') {
+        playTone('wrong');
+        andiChoiceFeedback = '❌ Jika Andi langsung membentak, Budi bisa merasa terkejut atau ikut marah sehingga suasana kelas menjadi tegang.';
+      } else {
+        playTone('success');
+        andiChoiceFeedback = '✅ Tepat! Dengan menenangkan diri dan menegur sopan, Budi langsung meminta maaf dan membantu merapikan buku Andi.';
+      }
+      renderPageContent();
+    }
+
+    function selectQuizOption(idx) {
+      if (quizChecked) return;
+      playTone('pop');
+      selectedOption = idx;
+      renderPageContent();
+    }
+
+    function triggerConfetti() {
+      const box = document.getElementById('quizCardBox');
+      if (!box) return;
+      const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 92 + '%';
+        el.style.top = '10px';
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.animationDelay = (Math.random() * 0.25) + 's';
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    }
+
+    function checkQuizAnswer() {
+      if (selectedOption === null || quizChecked) return;
+      quizChecked = true;
+      const isCorrect = selectedOption === QUIZ_QUESTIONS[quizIndex].correctIndex;
+      if (isCorrect) {
+        quizScore++;
+        playTone('success');
+      } else {
+        playTone('wrong');
+      }
+      renderPageContent();
+      if (isCorrect) {
+        triggerConfetti();
+      }
+    }
+
+    function nextQuizQuestion() {
+      playTone('page');
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex++;
+        selectedOption = null;
+        quizChecked = false;
+      } else {
+        quizFinished = true;
+        playTone('success');
+      }
+      renderPageContent();
+    }
+
+    function resetQuiz() {
+      playTone('pop');
+      quizIndex = 0;
+      selectedOption = null;
+      quizChecked = false;
+      quizScore = 0;
+      quizFinished = false;
+      renderPageContent();
+    }
+
+    function openReflectionModal(title, body, mood) {
+      openInfoModal({
+        badge: '🌟 Refleksi Diri',
+        title: title,
+        body: body,
+        mood: mood
+      });
+    }
+
+    function openCertificateModal() {
+      const displayName = studentName.trim() || 'Siswa Hebat Kelas VIII SMP';
+      playTone('success');
+      openInfoModal({
+        badge: '🏅 Lencana Kelulusan E-Book',
+        title: displayName,
+        body: 'Telah menyelesaikan e-book interaktif "Yuk, Belajar Mengelola Emosi!" dan berkomitmen untuk mengenali, menenangkan diri, serta mengungkapkan perasaan dengan bijak.',
+        mood: 'thumbsup'
+      });
+    }
+
+    /* =========================================================================
+       8. UPDATE NAVIGASI & PROGRESS BAR
+       ========================================================================= */
+    function renderApp() {
+      // Update Dots
+      const dotsContainer = document.getElementById('pageDotsContainer');
+      dotsContainer.innerHTML = PAGES.map(p => {
+        const isCurrent = p.id === currentPage;
+        return `
+          <button onclick="goToPage(${p.id})" title="${p.title}"
+            class="h-2.5 rounded-full transition-all ${
+              isCurrent ? 'w-7 bg-amber-500' : 'w-2.5 bg-amber-200 hover:bg-amber-300'
+            }">
+          </button>
+        `;
+      }).join('');
+
+      // Update Label Halaman
+      document.getElementById('pageIndicatorText').textContent =
+        currentPage === 0 ? 'Sampul' : `Bab ${currentPage} / 7`;
+
+      // Update Tombol Prev & Next
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const nextBtnText = document.getElementById('nextBtnText');
+
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === PAGES.length - 1;
+      nextBtnText.textContent = currentPage === 0 ? 'Mulai Bab 1' : 'Bab Berikutnya';
+
+      renderPageContent();
+    }
+
+    function saveCheckinJournal() {
+      if (!selectedCheckinMood) {
+        openInfoModal({
+          badge: 'Catatan',
+          title: 'Pilih Perasaanmu Dulu Ya 😊',
+          body: 'Silakan klik salah satu tombol perasaan (Bahagia, Sedih, Marah, Takut, Kecewa, atau Tenang) sebelum menyimpan jurnalmu.',
+          mood: 'thinking'
+        });
+        return;
+      }
+      playTone('success');
+      checkinSaved = true;
+      renderPageContent();
+    }
+
+    function openStepPage4(idx) {
+      const step = FIVE_STEPS_PAGE4[idx];
+      openInfoModal({
+        badge: `Langkah ${step.num} dari 5`,
+        title: `${step.num}. ${step.title}`,
+        body: step.desc,
+        mood: step.mood,
+        extraHTML: step.extraHTML
+      });
+    }
+
+    function openStoryStepPage5(idx) {
+      const st = STORY_STEPS_PAGE5[idx];
+      openInfoModal({
+        badge: `Cerita Andi & Budi • Tahap ${idx + 1}`,
+        title: `${st.emoji} ${st.label}`,
+        body: st.desc,
+        mood: st.mood
+      });
+    }
+
+    function selectQuizOption(idx) {
+      if (quizChecked) return;
+      playTone('pop');
+      selectedOption = idx;
+      renderPageContent();
+    }
+
+    function checkQuizAnswer() {
+      if (selectedOption === null || quizChecked) return;
+      quizChecked = true;
+      const isCorrect = selectedOption === QUIZ_QUESTIONS[quizIndex].correctIndex;
+      if (isCorrect) {
+        quizScore++;
+        playTone('success');
+      } else {
+        playTone('wrong');
+      }
+      renderPageContent();
+    }
+
+    function nextQuizQuestion() {
+      playTone('page');
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex++;
+        selectedOption = null;
+        quizChecked = false;
+      } else {
+        quizFinished = true;
+        playTone('success');
+      }
+      renderPageContent();
+    }
+
+    function resetQuiz() {
+      playTone('pop');
+      quizIndex = 0;
+      selectedOption = null;
+      quizChecked = false;
+      quizScore = 0;
+      quizFinished = false;
+      renderPageContent();
+    }
+
+    function openReflectionModal(title, body, mood) {
+      openInfoModal({
+        badge: '🌟 Refleksi Diri',
+        title: title,
+        body: body,
+        mood: mood
+      });
+    }
+
+    /* =========================================================================
+       8. UPDATE NAVIGASI & PROGRESS BAR
+       ========================================================================= */
+    function renderApp() {
+      // Update Dots
+      const dotsContainer = document.getElementById('pageDotsContainer');
+      dotsContainer.innerHTML = PAGES.map(p => {
+        const isCurrent = p.id === currentPage;
+        return `
+          <button onclick="goToPage(${p.id})" title="${p.title}"
+            class="h-2.5 rounded-full transition-all ${
+              isCurrent ? 'w-7 bg-amber-500' : 'w-2.5 bg-amber-200 hover:bg-amber-300'
+            }">
+          </button>
+        `;
+      }).join('');
+
+      // Update Label Halaman
+      document.getElementById('pageIndicatorText').textContent =
+        currentPage === 0 ? 'Sampul' : `Hal ${currentPage} / 7`;
+
+      // Update Tombol Prev & Next
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const nextBtnText = document.getElementById('nextBtnText');
+
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === PAGES.length - 1;
+      nextBtnText.textContent = currentPage === 0 ? 'Mulai' : 'Selanjutnya';
+
+      renderPageContent();
+    }
+
+    // Navigasi Keyboard Panah Kiri / Kanan
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'Escape') {
+        forceCloseInfoModal();
+      } else if (e.key === 'ArrowRight') {
+        nextPage();
+      } else if (e.key === 'ArrowLeft') {
+        prevPage();
+      }
+    });
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
